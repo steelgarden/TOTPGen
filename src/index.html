@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src {{SCRIPT_HASH}}; style-src {{STYLE_HASH}}; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Phone check</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<main>
+  <section id="start">
+    <h1 tabindex="-1">Set up a phone check</h1>
+    <p>Do this together, in person. You’ll both save the same secret in your authenticator apps, so later you can prove who you are on a call.</p>
+    <p id="net" class="note" role="status"></p>
+    <p id="unsupported" class="error" hidden>This browser can’t generate codes here. Open the page over https, or try another browser.</p>
+    <form id="names" autocomplete="off">
+      <label for="name-a">Who scans first?</label>
+      <input id="name-a" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Name">
+      <p class="hint">If this is someone’s phone, the other person should go first.</p>
+      <label for="name-b">Who scans second?</label>
+      <input id="name-b" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Name">
+      <p id="name-error" class="error" role="alert" hidden>Enter two different names.</p>
+      <button id="begin" class="primary">Create secret</button>
+    </form>
+  </section>
+
+  <section id="scan" hidden>
+    <p id="scan-count" class="hint"></p>
+    <h1 id="scan-title" tabindex="-1"></h1>
+    <p id="scan-hint"></p>
+    <svg id="qr" role="img" aria-label="QR code containing the shared secret" shape-rendering="crispEdges"><path id="qr-path"/></svg>
+    <details id="no-scan">
+      <summary>Can’t scan? Adding it on this device</summary>
+      <p><a id="open-app">Open in authenticator app</a></p>
+      <p class="hint">This opens your device’s default app, which may be one that syncs. Check before saving.</p>
+      <p>Or type this key in by hand (time-based, 6 digits):</p>
+      <p id="key" class="key"></p>
+      <p class="hint">Typing is safer than copying. Clipboards can sync to other devices and be read by other apps.</p>
+    </details>
+    <button id="scan-next" class="primary"></button>
+    <button id="scan-back">Back</button>
+  </section>
+
+  <section id="check" hidden>
+    <h1 tabindex="-1">Do both apps show this?</h1>
+    <div class="code"><span id="half-a"></span><span id="half-b"></span></div>
+    <p id="left" class="hint center"></p>
+    <p class="hint">If not, make sure both phones set their clock automatically.</p>
+    <h2>On a call</h2>
+    <ol>
+      <li><strong>Whoever called</strong> reads the first 3 digits.</li>
+      <li><strong>Whoever answered</strong> checks them, then reads the last 3.</li>
+    </ol>
+    <p>If you answered, never go first, whatever the reason. If the digits are wrong, hang up and call back on a number you know.</p>
+    <button id="finish" class="primary">Codes match. Erase secret</button>
+    <button id="check-back">They don’t match. Scan again</button>
+  </section>
+
+  <section id="done" hidden>
+    <h1 tabindex="-1">All set</h1>
+    <p>This page has erased the secret. It now lives only in your two apps. Close this tab.</p>
+    <p>If either phone is lost or an app is compromised, delete the entry and set up a new one in person.</p>
+    <button id="again">Set up another pair</button>
+  </section>
+</main>
+<script>{{SCRIPT}}</script>
+</body>
+</html>
