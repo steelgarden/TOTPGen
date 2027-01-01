@@ -2,6 +2,8 @@
 
 Two people, in person, put one shared TOTP secret into their authenticator apps. On a later call, each proves who they are.
 
+**Use it: https://steelgarden.github.io/TOTPGen/**
+
 Everything is in one file: `dist/index.html`. No server, accounts, storage or analytics.
 
 ## Setting up a pair
@@ -37,3 +39,10 @@ Desktop browsers can open the file directly. Phones generally need it served ove
 ## Development
 
 `npm run build` and `npm test`. No dependencies to install. Sources are in `src/`; the QR encoder in `vendor/` is an unmodified copy of `qrcode-generator` 1.4.4 (MIT). The build prints the file's SHA-256 so you can compare a hosted copy.
+
+To publish, commit the built `dist/index.html`, then run `git subtree push --prefix dist origin gh-pages`. To check the live copy, compare these:
+
+```
+curl -s https://steelgarden.github.io/TOTPGen/ | shasum -a 256
+shasum -a 256 dist/index.html
+```
